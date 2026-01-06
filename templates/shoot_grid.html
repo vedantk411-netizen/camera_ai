@@ -1,0 +1,9 @@
+<div class="shoot-grid">
+    {% for type in shoot_types %}
+    <div class="shoot-card" onclick="selectShootType('{{ type.name }}')">
+        <i class="{{ type.icon }}"></i>
+        <h3>{{ type.name }}</h3>
+        <p>{{ type.description }}</p>
+    </div>
+    {% endfor %}
+</div>

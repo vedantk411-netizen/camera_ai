@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - PhotoMind</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">PhotoMind Admin</a>
+            <div class="d-flex">
+                <a href="/dashboard.html" class="btn btn-outline-light btn-sm me-2">View Website</a>
+                <a href="/admin/logout" class="btn btn-outline-light btn-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2 class="mb-4">Admin Dashboard</h2>
+        
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-pills mb-4" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="overview-tab" data-bs-toggle="pill" data-bs-target="#overview" type="button" role="tab">Overview</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="users-tab" data-bs-toggle="pill" data-bs-target="#users" type="button" role="tab">Users</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="shoot-types-tab" data-bs-toggle="pill" data-bs-target="#shoot-types" type="button" role="tab">Shoot Types</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="poses-tab" data-bs-toggle="pill" data-bs-target="#poses" type="button" role="tab">Poses</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="lighting-tab" data-bs-toggle="pill" data-bs-target="#lighting" type="button" role="tab">Lighting Rules</button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="adminTabsContent">
+            
+            <!-- Overview Tab -->
+            <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card text-center h-100 border-primary">
+                            <div class="card-header bg-primary text-white">Photographers</div>
+                            <div class="card-body d-flex flex-column justify-content-center">
+                                <h3 class="display-4" id="user-count">0</h3>
+                                <p class="card-text">Registered Users</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card text-center h-100 border-success">
+                            <div class="card-header bg-success text-white">Shoot Types</div>
+                            <div class="card-body d-flex flex-column justify-content-center">
+                                <h3 class="display-4" id="shoot-count">0</h3>
+                                <p class="card-text">Categories Available</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card text-center h-100 border-info">
+                            <div class="card-header bg-info text-white">AI Suggestions</div>
+                            <div class="card-body d-flex flex-column justify-content-center">
+                                <h3 class="display-4" id="ai-count">0</h3>
+                                <p class="card-text">Generated Ideas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shoot Types Tab -->
+            <div class="tab-pane fade" id="shoot-types" role="tabpanel">
+                <div class="card mb-4">
+                    <div class="card-header">Add New Shoot Type</div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <input type="text" id="new-shoot-type" class="form-control" placeholder="Enter Shoot Type Name (e.g., Sports)">
+                            <button class="btn btn-success" onclick="addShootType()">Add Type</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Existing Shoot Types</div>
+                    <div class="card-body">
+                        <ul class="list-group" id="shoot-types-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poses Tab -->
+            <div class="tab-pane fade" id="poses" role="tabpanel">
+                <div class="card mb-4">
+                    <div class="card-header">Upload New Pose</div>
+                    <div class="card-body">
+                        <form id="pose-upload-form">
+                            <div class="mb-3">
+                                <label class="form-label">Pose Name</label>
+                                <input type="text" class="form-control" id="pose-name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Shoot Type</label>
+                                <select class="form-select" id="pose-shoot-type" required>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Image File</label>
+                                <input type="file" class="form-control" id="pose-file" accept="image/*" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Upload Pose</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Pose Library</div>
+                    <div class="card-body">
+                        <div class="row" id="poses-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lighting Rules Tab -->
+            <div class="tab-pane fade" id="lighting" role="tabpanel">
+                <div class="card mb-4">
+                    <div class="card-header">Add Lighting Rule</div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Shoot Type</label>
+                            <select class="form-select" id="lighting-shoot-type">
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Rule Description</label>
+                            <textarea class="form-control" id="lighting-rule-text" rows="2"></textarea>
+                        </div>
+                        <button class="btn btn-success" onclick="addLightingRule()">Add Rule</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Current Rules</div>
+                    <ul class="list-group" id="lighting-rules-list"></ul>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div class="tab-pane fade" id="users" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        Registered Photographers
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <tr><td colspan="3" class="text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- Data Fetching & UI Updates ---
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/api/analytics')
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.error) {
+                        document.getElementById('user-count').textContent = data.num_users;
+                        document.getElementById('shoot-count').textContent = data.num_shoot_types;
+                        document.getElementById('ai-count').textContent = data.num_ai_suggestions;
+                    }
+                })
+                .catch(err => console.error('Error loading analytics:', err));
+            
+            loadUsers();
+            loadShootTypes();
+            loadPoses();
+            loadLightingRules();
+        });
+
+        function loadUsers() {
+            fetch('/api/users')
+                .then(response => response.json())
+                .then(users => {
+                    const tbody = document.getElementById('users-table-body');
+                    tbody.innerHTML = '';
+                    if (users.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="3" class="text-center">No users found</td></tr>';
+                        return;
+                    }
+                    users.forEach(user => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${user.name || 'N/A'}</td>
+                            <td>${user.email}</td>
+                            <td>${user.role}</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                })
+                .catch(err => console.error('Error loading users:', err));
+        }
+
+        function loadShootTypes() {
+            fetch('/api/shoot-types')
+                .then(res => res.json())
+                .then(data => {
+                    const list = document.getElementById('shoot-types-list');
+                    const selects = [document.getElementById('pose-shoot-type'), document.getElementById('lighting-shoot-type')];
+                    
+                    list.innerHTML = '';
+                    selects.forEach(s => s.innerHTML = '<option value="">Select Type...</option>');
+
+                    if (data.length === 0) {
+                        list.innerHTML = '<li class="list-group-item text-center text-muted">No shoot types found.</li>';
+                    }
+
+                    data.forEach(type => {
+                        // Update List
+                        list.innerHTML += `
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                ${type.name}
+                                <button class="btn btn-danger btn-sm" onclick="deleteShootType('${type._id}')">Delete</button>
+                            </li>`;
+                        
+                        // Update Dropdowns
+                        selects.forEach(s => {
+                            s.innerHTML += `<option value="${type.name}">${type.name}</option>`;
+                        });
+                    });
+                });
+        }
+
+        function loadPoses() {
+            fetch('/api/poses')
+                .then(res => res.json())
+                .then(data => {
+                    const grid = document.getElementById('poses-grid');
+                    grid.innerHTML = '';
+
+                    if (data.length === 0) {
+                        grid.innerHTML = '<div class="col-12 text-center text-muted">No poses uploaded yet.</div>';
+                    }
+
+                    data.forEach(pose => {
+                        grid.innerHTML += `
+                            <div class="col-md-3 mb-3">
+                                <div class="card h-100">
+                                    <img src="/static/${pose.image_path}" class="card-img-top" alt="${pose.name}" style="height: 150px; object-fit: cover;">
+                                    <div class="card-body p-2">
+                                        <h6 class="card-title">${pose.name}</h6>
+                                        <small class="text-muted">${pose.shoot_type}</small>
+                                        <button class="btn btn-danger btn-sm w-100 mt-2" onclick="deletePose('${pose._id}')">Delete</button>
+                                    </div>
+                                </div>
+                            </div>`;
+                    });
+                });
+        }
+
+        function loadLightingRules() {
+            fetch('/api/lighting-rules')
+                .then(res => res.json())
+                .then(data => {
+                    const list = document.getElementById('lighting-rules-list');
+                    list.innerHTML = '';
+
+                    if (data.length === 0) {
+                        list.innerHTML = '<li class="list-group-item text-center text-muted">No lighting rules found.</li>';
+                    }
+
+                    data.forEach(rule => {
+                        list.innerHTML += `
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <strong>${rule.shoot_type}</strong>
+                                    <button class="btn btn-danger btn-sm" onclick="deleteLightingRule('${rule._id}')">Delete</button>
+                                </div>
+                                <p class="mb-0 mt-1">${rule.rule}</p>
+                            </li>`;
+                    });
+                });
+        }
+
+        // --- Actions ---
+
+        function addShootType() {
+            const name = document.getElementById('new-shoot-type').value;
+            if(!name) return;
+            fetch('/api/shoot-types', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({name})
+            }).then(() => {
+                document.getElementById('new-shoot-type').value = '';
+                loadShootTypes();
+            });
+        }
+
+        function deleteShootType(id) {
+            if(confirm('Delete this shoot type?')) {
+                fetch(`/api/shoot-types/${id}`, {method: 'DELETE'}).then(loadShootTypes);
+            }
+        }
+
+        // Pose Upload
+        document.getElementById('pose-upload-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('name', document.getElementById('pose-name').value);
+            formData.append('shoot_type', document.getElementById('pose-shoot-type').value);
+            formData.append('file', document.getElementById('pose-file').files[0]);
+
+            fetch('/api/poses', {
+                method: 'POST',
+                body: formData
+            }).then(res => res.json()).then(data => {
+                if(data.error) alert(data.error);
+                else {
+                    alert('Pose uploaded!');
+                    loadPoses();
+                    e.target.reset();
+                }
+            });
+        });
+
+        function deletePose(id) {
+            if(confirm('Delete this pose?')) {
+                fetch(`/api/poses/${id}`, {method: 'DELETE'}).then(loadPoses);
+            }
+        }
+
+        function addLightingRule() {
+            const type = document.getElementById('lighting-shoot-type').value;
+            const rule = document.getElementById('lighting-rule-text').value;
+            if(!type || !rule) return alert('Please fill all fields');
+
+            fetch('/api/lighting-rules', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({shoot_type: type, rule: rule})
+            }).then(() => {
+                document.getElementById('lighting-rule-text').value = '';
+                loadLightingRules();
+            });
+        }
+
+        function deleteLightingRule(id) {
+            if(confirm('Delete this rule?')) {
+                fetch(`/api/lighting-rules/${id}`, {method: 'DELETE'}).then(loadLightingRules);
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

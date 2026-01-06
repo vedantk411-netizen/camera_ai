@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Shoot Type | ITS_CAPTURED</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-logo">ITS_CAPTURED</div>
+        <div class="nav-user">
+            {% if is_admin %}
+                <button class="nav-btn" onclick="window.location.href='/admin/dashboard'" style="margin-right: 10px; background-color: #007bff;">Admin Dashboard</button>
+            {% endif %}
+            <span id="user-greeting" style="color: white; margin-right: 15px;">Welcome, Photographer</span>
+            <button class="nav-btn logout-btn" onclick="window.location.href='/logout'">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Selection Module -->
+    <div class="dashboard-container">
+        <div class="section-header">
+            <h2>Select Shoot Type</h2>
+            <p>Choose your photography scenario to get tailored AI suggestions.</p>
+        </div>
+
+        {% include 'shoot_grid.html' %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

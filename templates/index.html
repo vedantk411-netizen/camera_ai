@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Photography Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts for a sleek look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-logo">ITS_CAPTURED</div>
+        <button id="login-trigger" class="nav-btn">Login</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <h1>Capture the Moment</h1>
+        <p>Your AI-Powered Photography Mentor</p>
+    </div>
+
+    <!-- Shoot Type Selection (Visible to all, but gated) -->
+    <div class="dashboard-container">
+        <div class="section-header">
+            <h2>Select Shoot Type</h2>
+            <p>Choose your photography scenario to get tailored AI suggestions.</p>
+        </div>
+
+        {% include 'shoot_grid.html' %}
+    </div>
+
+    <!-- Login Modal (Hidden by default) -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="login-container">
+            <span class="close-btn">&times;</span>
+        <div class="brand-header">
+            <h1>ITS_CAPTURED</h1>
+            <p>AI-Powered Photography Assistant</p>
+        </div>
+
+        <!-- Role Toggle -->
+        <div class="role-switch">
+            <button id="btn-photographer" class="role-btn active" onclick="setRole('photographer')">Photographer</button>
+            <button id="btn-admin" class="role-btn" onclick="setRole('admin')">Admin</button>
+        </div>
+
+        <form id="authForm">
+            <h2 id="form-title">Photographer Login</h2>
+            
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="lens@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Enter Studio</button>
+            
+            <p class="footer-text">New here? <a href="#" id="show-register">Create an account</a></p>
+        </form>
+
+        <!-- Registration Form (Hidden by default) -->
+        <form id="registerForm" style="display: none;">
+            <h2 id="reg-form-title">Create Account</h2>
+            
+            <div class="input-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" placeholder="John Doe" required>
+            </div>
+
+            <div class="input-group">
+                <label for="reg-email">Email Address</label>
+                <input type="email" id="reg-email" placeholder="lens@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="reg-password">Password</label>
+                <input type="password" id="reg-password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign Up</button>
+            
+            <p class="footer-text">Already have an account? <a href="#" id="show-login">Login</a></p>
+        </form>
+    </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        // Sync client-side state with server-side session
+        const isServerSideLoggedIn = {{ 'true' if is_logged_in else 'false' }};
+        if (!isServerSideLoggedIn) {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userName');
+        }
+    </script>
+</body>
+</html>
